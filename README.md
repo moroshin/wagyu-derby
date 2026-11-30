@@ -1,5 +1,7 @@
 # 🐄 和牛ダービー
 
+**▶ 遊ぶ: https://moroshin.github.io/wagyu-derby/**
+
 みんなで予想して、連打で応援する、パーティー向けの競牛ゲームです。
 
 ## 遊び方
@@ -33,16 +35,14 @@ node -e 'const W=require("./public/race.js");let w=0,N=5000;for(let k=0;k<N;k++)
 ## ローカルで動かす
 `public/index.html` をブラウザで開くだけ。
 
-## Cloudflare にデプロイ
-```bash
-npx wrangler login
-npx wrangler deploy
-```
-`https://wagyu-derby.<サブドメイン>.workers.dev` で公開されます。
-GitHub Actions（`.github/workflows/deploy.yml`）でも自動デプロイできます。
+## 公開のしくみ
+GitHub Pages で公開しています。`main` の `public/` を更新してプッシュすると、
+`.github/workflows/pages.yml` が `gh-pages` ブランチに反映し、1〜2分でサイトが更新されます。
+
+Cloudflare で公開したくなったときは、`wrangler.jsonc` が用意してあるので `npx wrangler deploy` で載せられます。
 
 ## 共有
 - 予想画面の「📣 友だちにも教える」：URLのコピー、LINE、X、スマホの共有メニュー
 - 結果画面の「📣 結果をシェア」：「第◯レースは◯◯が優勝！的中：◯◯」という文とURLを共有
 - SNSのプレビュー画像は `public/og.png`（1200×630）。`index.html` の `og:image` / `twitter:image` は絶対URLが必要なので、
-  いまはGitHub上の画像を指しています。Cloudflareの公開URLが決まったらそちらに差し替えると確実です。
+  公開URL上の画像を指しています。
